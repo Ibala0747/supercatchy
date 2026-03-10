@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>உழவர் அன்னை - மகளிர் விவசாய உதவி</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1><i class="fa-solid fa-leaf"></i> உழவர் அன்னை</h1>
+                <p>மகளிர் விவசாயிகளுக்கான உதவி மையம்</p>
+            </div>
+        </header>
+
+        <main id="main-content" class="main-content">
+            <!-- Home View -->
+            <section id="view-home" class="view active-view">
+                <div class="welcome-banner">
+                    <h2>வணக்கம்!</h2>
+                    <p>உங்களுக்கு எப்படி உதவ முடியும்?</p>
+                </div>
+                
+                <div class="grid-container">
+                    <button class="menu-card" onclick="showView('view-schemes')">
+                        <div class="icon-circle schemes-icon"><i class="fa-solid fa-seedling"></i></div>
+                        <h3>அரசு திட்டங்கள் விபரம்</h3>
+                        <p>மானியம், காப்பீடு பற்றி அறிய</p>
+                    </button>
+                    
+                    <button class="menu-card" onclick="showView('view-loans')">
+                        <div class="icon-circle loans-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                        <h3>கடன் உதவி திட்டங்கள்</h3>
+                        <p>விவசாயம், சுய உதவி குழு கடன்கள்</p>
+                    </button>
+                    
+                    <button class="menu-card" onclick="showView('view-apply')">
+                        <div class="icon-circle apply-icon"><i class="fa-solid fa-file-signature"></i></div>
+                        <h3>திட்டங்களுக்கு விண்ணப்பிக்க</h3>
+                        <p>விண்ணப்ப படிவம்</p>
+                    </button>
+                    
+                    <button class="menu-card" onclick="showView('view-doubts')">
+                        <div class="icon-circle doubt-icon"><i class="fa-solid fa-headset"></i></div>
+                        <h3>விவசாய சந்தேகம் கேட்க</h3>
+                        <p>AI வழிகாட்டி உதவி</p>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Schemes View -->
+            <section id="view-schemes" class="view">
+                <div class="view-header">
+                    <button class="back-btn" onclick="showView('view-home')"><i class="fa-solid fa-arrow-left"></i> பின்செல்ல</button>
+                    <h2><i class="fa-solid fa-seedling"></i> அரசு திட்டங்கள்</h2>
+                </div>
+                <div id="schemes-list" class="list-container">
+                    <!-- Dynamic Scheme Cards here -->
+                </div>
+            </section>
+
+            <!-- Loans View -->
+            <section id="view-loans" class="view">
+                <div class="view-header">
+                    <button class="back-btn" onclick="showView('view-home')"><i class="fa-solid fa-arrow-left"></i> பின்செல்ல</button>
+                    <h2><i class="fa-solid fa-hand-holding-dollar"></i> கடன் திட்டங்கள்</h2>
+                </div>
+                <div id="loans-list" class="list-container">
+                    <!-- Dynamic Loan Cards here -->
+                </div>
+            </section>
+
+            <!-- Apply View -->
+            <section id="view-apply" class="view">
+                <div class="view-header">
+                    <button class="back-btn" onclick="showView('view-home')"><i class="fa-solid fa-arrow-left"></i> பின்செல்ல</button>
+                    <h2><i class="fa-solid fa-file-signature"></i> விண்ணப்பப் படிவம்</h2>
+                </div>
+                
+                <div class="form-card">
+                    <form id="application-form" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label for="farmer-name">பெயர்:</label>
+                            <input type="text" id="farmer-name" placeholder="உங்கள் பெயர்" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="farmer-district">மாவட்டம்:</label>
+                            <input type="text" id="farmer-district" placeholder="உதாரணம்: மதுரை" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="farmer-land">நில அளவு (ஏக்கரில்):</label>
+                            <input type="number" id="farmer-land" placeholder="உதாரணம்: 2" step="0.5" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="farmer-crop">பயிர் வகை:</label>
+                            <input type="text" id="farmer-crop" placeholder="உதாரணம்: நெல்" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="farmer-income">மாத வருமானம் (₹):</label>
+                            <input type="number" id="farmer-income" placeholder="உதாரணம்: 5000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="farmer-shg">SHG (சுய உதவிக் குழு) உறுப்பினர் ஆக உள்ளாரா?</label>
+                            <select id="farmer-shg">
+                                <option value="yes">ஆம்</option>
+                                <option value="no">இல்லை</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="primary-btn pulse-anim">விண்ணப்பிக்கவும் & பரிந்துரைகளைப் பெறவும்</button>
+                    </form>
+                </div>
+
+                <div id="recommendation-results" class="recommendation-results" style="display:none;">
+                    <h3>உங்களுக்கான பரிந்துரைக்கப்பட்ட திட்டங்கள்:</h3>
+                    <div id="recommended-list" class="list-container"></div>
+                    <button class="success-btn" onclick="showSuccessModal()"><i class="fa-solid fa-check-circle"></i> இப்போதே விண்ணப்பிக்கவும் (Submit)</button>
+                </div>
+            </section>
+
+            <!-- Doubts View -->
+            <section id="view-doubts" class="view">
+                <div class="view-header">
+                    <button class="back-btn" onclick="showView('view-home')"><i class="fa-solid fa-arrow-left"></i> பின்செல்ல</button>
+                    <h2><i class="fa-solid fa-headset"></i> விவசாய சந்தேகங்கள்</h2>
+                </div>
+                
+                <div class="chat-wrapper">
+                    <div id="chat-history" class="chat-history">
+                        <div class="chat-message bot">
+                            <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                            <div class="msg-bubble">வணக்கம்! நான் உங்கள் விவசாய உதவியாளர். உங்களுக்கு என்ன சந்தேகம்?</div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="doubt-input" placeholder="கேள்வியை தட்டச்சு செய்யவும்...">
+                        <button class="send-btn" onclick="askDoubt()"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Floating Mic Button -->
+        <div class="fab-container">
+            <div id="voice-tooltip" class="voice-tooltip">குரல் மூலம் தேட அழுத்தவும்</div>
+            <button id="mic-btn" class="fab pulse" onclick="toggleVoiceAssistant()">
+                <i class="fa-solid fa-microphone"></i>
+            </button>
+        </div>
+
+        <!-- Voice Assistant Overlay -->
+        <div id="voice-overlay" class="voice-overlay">
+            <div class="voice-modal">
+                <div class="modal-header">
+                    <h3>விவசாய குரல் உதவியாளர்</h3>
+                    <button class="close-btn" onclick="toggleVoiceAssistant()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div id="listening-indicator" class="listening-anim" style="display:none;">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                    <h4 id="voice-status">நான் கேட்கிறேன்... கூறுங்கள்</h4>
+                    <p id="voice-transcript" class="transcript-text"></p>
+                    <p id="voice-response" class="response-text"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="success-overlay" class="voice-overlay">
+            <div class="voice-modal success-modal">
+                <i class="fa-solid fa-circle-check success-icon"></i>
+                <h3>விண்ணப்பம் பெறப்பட்டது!</h3>
+                <p>உங்கள் விண்ணப்பம் வெற்றிகரமாக சமர்ப்பிக்கப்பட்டது. அதிகாரி விரைவில் உங்களை தொடர்பு கொள்வார்.</p>
+                <button class="primary-btn" onclick="closeSuccessModal()">சரி</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
